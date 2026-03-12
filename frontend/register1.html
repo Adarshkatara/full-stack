@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <style>
+        body{
+            margin:0;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #74ebd5, #9face6);
+        }
+
+        .box{
+            width:320px;
+            padding:25px;
+            background-color:#ffffff;
+            border-radius:12px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .box h2{
+            text-align:center;
+            margin-bottom:20px;
+            color:#333;
+        }
+
+        .box label{
+            font-weight:600;
+            color:#444;
+            display:block;
+            margin-bottom:5px;
+        }
+
+        .box input{
+            width:100%;
+            padding:10px;
+            margin-bottom:15px;
+            border-radius:6px;
+            border:1px solid #ccc;
+            outline:none;
+            font-size:14px;
+        }
+
+        .box input:focus{
+            border-color:#6a5acd;
+            box-shadow:0 0 5px rgba(106,90,205,0.5);
+        }
+
+        .register-button{
+            width:100%;
+            padding:12px;
+            border:none;
+            border-radius:8px;
+            background-color:#6a5acd;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .register-button:hover{
+            background-color:#483d8b;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Register</h2>
+
+    <form onsubmit="return validate()" action="http://127.0.0.1:5500/frontend/login.html">
+
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter your name">
+
+        <label for="mobile">Mobile</label>
+        <input type="text" id="mobile" name="mobile" placeholder="10-digit mobile number">
+
+        <label for="pass">Password</label>
+        <input type="password" id="pass" name="pass" placeholder="Enter password">
+
+        <button type="submit" class="register-button">Register</button>
+    </form>
+</div>
+
+<script>
+    function validate(){
+        let isValid = true;
+
+        let name = document.getElementById("name").value;
+        if(name === ""){
+            alert("Please enter name");
+            isValid = false;
+        }
+
+        let mobile = document.getElementById("mobile").value;
+        if(mobile.length !== 10){
+            alert("Please enter valid 10-digit mobile number");
+            isValid = false;
+        }
+
+        return isValid;
+    }
+</script>
+
+</body>
+</html>
+<!-- 
+post method - to hide details in url
+by default vo get methode lega agar koi given ni hoga toh -->

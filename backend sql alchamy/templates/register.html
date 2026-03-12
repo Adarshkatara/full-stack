@@ -1,0 +1,64 @@
+<html>
+    <head>
+        <title>Register</title>
+        <style>
+            .error { color: red; }
+        </style>
+    </head>
+    <body>
+        <h1>Register</h1>
+        <form method="POST" action="http://127.0.0.1:5000/register" novalidate>
+            {{ form.hidden_tag() }}
+
+            <div>
+                {{ form.username.label }} {{ form.username() }}<br>
+                {% for error in form.username.errors %}
+                    <div class="error">{{ error }}</div>
+                {% endfor %}
+            <html>
+                <head>
+                    <title>Register</title>
+                    <style>
+                        .error { color: red; }
+                    </style>
+                </head>
+                <body>
+                    <h1>Register</h1>
+                    <form method="POST" action="http://127.0.0.1:5000/register" novalidate>
+                        {{ form.hidden_tag() }}
+
+                        <div>
+                            {{ form.username.label }} {{ form.username() }}<br>
+                            {% for error in form.username.errors %}
+                                <div class="error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div>
+                            {{ form.mobile_number.label }} {{ form.mobile_number() }}<br>
+                            {% for error in form.mobile_number.errors %}
+                                <div class="error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div>
+                            {{ form.email.label }} {{ form.email() }}<br>
+                            {% for error in form.email.errors %}
+                                <div class="error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div>
+                            {{ form.password.label }} {{ form.password() }}<br>
+                            {% for error in form.password.errors %}
+                                <div class="error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div>
+                            {{ form.submit() }}
+                        </div>
+
+                    </form>
+                </body>
+            </html>
